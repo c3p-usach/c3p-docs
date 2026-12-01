@@ -11,8 +11,9 @@ LAMMPS es un programa de dinámica molecular, muy usado en ciencia de materiales
 | Dónde corre | Cómo | Versión |
 |---|---|---|
 | CPU (particiones `CPU` y `MEM`) | lo compilas tú (abajo) | rama `stable` de LAMMPS |
-| GPU AMD MI210 (`gpun1`) | lo compilas tú, con KOKKOS (ver [GPU (KOKKOS)](#gpu-kokkos)) | rama `release` de LAMMPS |
-| GPU NVIDIA RTX 6000 Ada (`gpun2`, `gpun3`) | imagen lista de NVIDIA, con KOKKOS (ver [GPU (KOKKOS)](#gpu-kokkos)) | `stable_22Jul2025` |
+| GPU AMD MI210 (`gpun1`) | lo compilas tú, con KOKKOS (ver [GPU (KOKKOS)](#gpu-kokkos)) | 30 Sep 2026 (Update 1), o la que elijas |
+| GPU NVIDIA RTX 6000 Ada (`gpun2`, `gpun3`) | lo compilas tú, con KOKKOS (ver [GPU (KOKKOS)](#gpu-kokkos)) | 30 Sep 2026 (Update 1), o la que elijas |
+| GPU NVIDIA RTX 6000 Ada (`gpun2`, `gpun3`) | imagen lista de NVIDIA, sin compilar | `stable_22Jul2025` (más antigua) |
 
 ## Cómo usarlo
 
@@ -119,22 +120,34 @@ Si las dos partes muestran `Loop time` y `Total wall time`, sin `ERROR`, LAMMPS 
 
 ## GPU (KOKKOS)
 
-Hay dos tipos de GPU y una forma de usar cada uno, las dos con el paquete KOKKOS de LAMMPS:
+Hay tres rutas, todas con el paquete KOKKOS de LAMMPS. Las dos en que compilas tú se probaron entre el 30-11 y el 01-12-2026 con LAMMPS 30 Sep 2026 (Update 1) y Kokkos 5.2.1:
 
-| GPU | Nodo | Cuándo conviene | Cómo |
+| GPU | Nodo | Ruta | Versión |
 |---|---|---|---|
-| AMD MI210 | `gpun1`, 4 GPUs | doble precisión: es fuerte en doble precisión | compilas tu propio LAMMPS con `hipcc` de ROCm (ya instalado en `gpun1`) |
-| NVIDIA RTX 6000 Ada | `gpun2`, `gpun3`, 4 GPUs cada uno | rápida en precisión simple o mixta, lenta en doble | usas la imagen lista de NVIDIA `nvcr.io/nvidia/lammps:stable_22Jul2025` |
+| AMD MI210 | `gpun1`, 4 GPUs | [lo compilas tú](#amd-mi210-gpun1), con ROCm (ya instalado en `gpun1`) | la que elijas |
+| NVIDIA RTX 6000 Ada | `gpun2`, `gpun3`, 4 GPUs cada uno | [lo compilas tú](#nvidia-rtx-6000-ada-tu-propia-compilacion), dentro de una imagen de NVIDIA | la que elijas |
+| NVIDIA RTX 6000 Ada | `gpun2`, `gpun3` | [imagen lista de NVIDIA](#nvidia-rtx-6000-ada-ruta-rapida-sin-compilar), sin compilar | `stable_22Jul2025` (más antigua) |
 
-En las dos:
+En todas:
 
 - Lanza siempre con **`srun --mpi=pmix`**. Sin eso, MPI falla al empezar con `OPAL ERROR: Unreachable`.
 - Usa **un proceso MPI por GPU**: `--ntasks` igual al número de GPUs que pides.
 - Agrega `-k on g <GPUs> -sf kk` a `lmp`.
 
+Si compilas tú:
+
+- **Versión**: `VERSION` elige qué versión se compila: `stable` (por defecto), `release`, `develop` o una etiqueta de [github.com/lammps/lammps/tags](https://github.com/lammps/lammps/tags).
+- **Paquetes**: agrega `-D PKG_<NOMBRE>=yes` en el `cmake` por cada paquete que necesites.
+
+Sobre la precisión: KOKKOS usa doble precisión por defecto. La MI210 es buena en doble precisión; la RTX 6000 Ada es lenta. Las versiones recientes de LAMMPS pueden compilar KOKKOS en precisión mixta: busca «Build the KOKKOS package» en el manual de tu versión.
+
+En simulaciones largas, escribe archivos de reinicio (`restart`) para poder continuar (ver [Si un nodo falla](../uso/slurm.md#si-un-nodo-falla-tu-trabajo-vuelve-a-empezar)).
+
 ### AMD MI210 (`gpun1`)
 
-**1. Compilar** (una vez). Guárdalo como `compilar-lammps-kokkos-mi210.sbatch` y envíalo con `sbatch compilar-lammps-kokkos-mi210.sbatch`. Al final corre el ejemplo «melt» en 1 GPU, como prueba:
+Compilado y ejecutado en `gpun1`. Con 4 GPUs se probó el 12-11-2026 y funciona.
+
+**1. Compilar** (una vez por versión). Guárdalo como `compilar-lammps-kokkos-mi210.sbatch` y envíalo con `sbatch compilar-lammps-kokkos-mi210.sbatch`. Al final corre el ejemplo «melt» en 1 GPU, como prueba:
 
 ```bash
 #!/bin/bash
@@ -151,12 +164,13 @@ En las dos:
 #SBATCH --output=lammps-kk-mi210-%j.out
 set -euo pipefail
 
-PREFIX=$HOME/software/lammps-kokkos-mi210   # group install: /data/proyectos/<proyecto>/software/...
-SRC=$HOME/src/lammps-release
+VERSION=stable            # git branch or tag: stable (= latest stable, 30Sep2026), release, develop, or a tag
+PREFIX=$HOME/software/lammps-kokkos-mi210-$VERSION   # group install: /data/proyectos/<proyecto>/software/...
+SRC=$HOME/src/lammps-$VERSION
 export PATH=/opt/rocm/bin:$PATH
 export CXX=/opt/rocm/bin/hipcc   # KOKKOS for AMD GPUs must be compiled with ROCm's hipcc, not /usr/bin/c++
 
-[ -d "$SRC" ] || git clone --depth 1 --branch release https://github.com/lammps/lammps.git "$SRC"
+[ -d "$SRC" ] || git clone --depth 1 --branch "$VERSION" https://github.com/lammps/lammps.git "$SRC"
 cd "$SRC"; git log -1 --format='LAMMPS commit %h %cd'
 rm -rf build-kk-mi210 && mkdir build-kk-mi210 && cd build-kk-mi210
 
@@ -181,7 +195,7 @@ export LD_LIBRARY_PATH=/opt/rocm/llvm/lib:/opt/rocm/lib:${LD_LIBRARY_PATH:-}   #
 srun --mpi=pmix -n 1 "$PREFIX/bin/lmp" -k on g 1 -sf kk -in in.melt -log none | grep -E 'KOKKOS|Loop time|ERROR|WARNING' || true
 ```
 
-**2. Ejecutar tu simulación** (`ejecutar-lammps-mi210.sbatch`, desde la carpeta de tu archivo de entrada):
+**2. Ejecutar tu simulación** (`ejecutar-lammps-mi210.sbatch`, desde la carpeta de tu archivo de entrada). Pon en `VERSION` la misma que compilaste:
 
 ```bash
 #!/bin/bash
@@ -195,12 +209,134 @@ srun --mpi=pmix -n 1 "$PREFIX/bin/lmp" -k on g 1 -sf kk -in in.melt -log none | 
 #SBATCH --cpus-per-task=8
 #SBATCH --time=1-00:00:00
 #SBATCH --output=lammps-mi210-%j.out
-LMP=$HOME/software/lammps-kokkos-mi210/bin/lmp
+VERSION=stable            # the same VERSION you built with compilar-lammps-kokkos-mi210.sbatch
+LMP=$HOME/software/lammps-kokkos-mi210-$VERSION/bin/lmp
 export LD_LIBRARY_PATH=/opt/rocm/llvm/lib:/opt/rocm/lib:${LD_LIBRARY_PATH:-}
 srun --mpi=pmix "$LMP" -k on g "$SLURM_NTASKS" -sf kk -in in.tu_archivo
 ```
 
-### NVIDIA RTX 6000 Ada (`gpun2`, `gpun3`)
+### NVIDIA RTX 6000 Ada: tu propia compilación
+
+Sirve para cualquier versión de LAMMPS. Compilado y ejecutado en Chuchunco con **1 GPU** (`gpun2`, `gpun3`); con varias GPUs: «por confirmar».
+
+En los tres scripts, cambia `PROYECTO` por el nombre de tu proyecto.
+
+**1. Guardar la imagen de compilación** (una vez; unos 13 GB). Descarga la imagen HPC SDK de NVIDIA a la carpeta de tu proyecto y le agrega `python3`. Guárdalo como `importar-nvhpc.sbatch` y envíalo con `sbatch importar-nvhpc.sbatch`:
+
+```bash
+#!/bin/bash
+# Download NVIDIA's HPC SDK image (nvcc + compilers + Open MPI) once, add python3 (LAMMPS's CMake needs it;
+# the image has none), and save it as one file in your project folder. It is the build environment for
+# LAMMPS-KOKKOS on the RTX 6000 Ada (no CUDA toolkit on the nodes). ~13 GB, 20-40 min.
+# Use: edit PROYECTO, then  sbatch importar-nvhpc.sbatch
+# Newer tags: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/nvhpc/tags (keep a -devel-cuda13.x-ubuntu24.04 one)
+#SBATCH --job-name=importar-nvhpc
+#SBATCH --partition=CPU
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=64G
+#SBATCH --time=01:30:00
+#SBATCH --output=importar-nvhpc-%j.out
+set -euo pipefail
+PROYECTO=mi-proyecto
+TAG=26.5-devel-cuda13.2-ubuntu24.04
+DEST=/data/proyectos/$PROYECTO/containers
+BASE=$DEST/nvhpc-$TAG.sqsh            # NVIDIA's image as downloaded
+OUT=$DEST/nvhpc-$TAG-py.sqsh          # the same + python3 (the one the scripts use)
+mkdir -p "$DEST"
+[ -f "$BASE" ] || enroot import -o "$BASE" "docker://nvcr.io#nvidia/nvhpc:$TAG"
+
+# Add python3 in a throwaway copy on the node's local disk, then export it as a new image.
+# NVIDIA/MELLANOX=void: no GPU or InfiniBand needed here (the mellanox hook fails on our nodes).
+NAME=nvhpc-py-$SLURM_JOB_ID
+enroot create -n "$NAME" "$BASE"
+enroot start --root --rw -e NVIDIA_VISIBLE_DEVICES=void -e MELLANOX_VISIBLE_DEVICES=void "$NAME" sh -c '
+  apt-get -o APT::Sandbox::User=root update -qq &&
+  DEBIAN_FRONTEND=noninteractive apt-get -o APT::Sandbox::User=root install -y -qq --no-install-recommends python3 &&
+  apt-get clean && python3 --version'
+enroot export -f -o "$OUT" "$NAME"
+enroot remove -f "$NAME"
+ls -lh "$BASE" "$OUT"
+echo "You can delete $BASE once the build works (rm $BASE)."
+```
+
+**2. Compilar** (una vez por versión; unos 15 minutos, en un nodo de la partición `CPU`). Guárdalo como `compilar-lammps-kokkos-rtx.sbatch` y envíalo con `sbatch compilar-lammps-kokkos-rtx.sbatch`:
+
+```bash
+#!/bin/bash
+# Build LAMMPS (any version) with KOKKOS for the NVIDIA RTX 6000 Ada (gpun2, gpun3; sm_89),
+# inside NVIDIA's HPC SDK image (nvcc, cuFFT, Open MPI). Runs on a CPU node: no GPU is needed to compile.
+# First, once: sbatch importar-nvhpc.sbatch.   Use: sbatch compilar-lammps-kokkos-rtx.sbatch
+# Result: $PREFIX/bin/lmp, to be run INSIDE the same image (ejecutar-lammps-rtx-propio.sbatch).
+# Tested 30-11/01-12-2026 as victor.pinto: LAMMPS 30Sep2026 Update 1, Kokkos 5.2.1, melt on 1 RTX 6000 Ada OK.
+#SBATCH --job-name=lammps-kk-rtx
+#SBATCH --partition=CPU
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=64G
+#SBATCH --time=02:00:00
+#SBATCH --output=lammps-kk-rtx-%j.out
+set -euo pipefail
+PROYECTO=mi-proyecto
+IMG=/data/proyectos/$PROYECTO/containers/nvhpc-26.5-devel-cuda13.2-ubuntu24.04-py.sqsh
+VERSION=stable            # git branch or tag: stable (= latest stable, 30Sep2026), release, develop, or e.g. stable_30Sep2026_update1
+PREFIX=/data/proyectos/$PROYECTO/software/lammps-kokkos-rtx-$VERSION
+SRC=/data/proyectos/$PROYECTO/src/lammps-$VERSION
+mkdir -p "$(dirname "$SRC")" "$PREFIX"
+[ -d "$SRC" ] || git clone --depth 1 --branch "$VERSION" https://github.com/lammps/lammps.git "$SRC"
+git -C "$SRC" log -1 --format='LAMMPS commit %h %cd'
+
+# NVIDIA_VISIBLE_DEVICES=void, MELLANOX_VISIBLE_DEVICES=void: let this image start on a node without NVIDIA GPUs or InfiniBand
+# (the HPC SDK image asks for both; Enroot's mellanox hook fails on our nodes, which have no InfiniBand).
+# Packages: basic.cmake = KSPACE MANYBODY MOLECULE RIGID; add -D PKG_<NAME>=yes for more.
+# Precision: the RTX 6000 Ada is slow in double precision. Recent LAMMPS versions can build KOKKOS in
+# mixed/single precision; see "Build the KOKKOS package" in the manual of YOUR version for the option.
+NVIDIA_VISIBLE_DEVICES=void MELLANOX_VISIBLE_DEVICES=void srun --container-image="$IMG" --container-workdir="$SRC" bash -c "
+  set -e
+  which nvcc mpicxx; nvcc --version | tail -1
+  rm -rf build-kk-rtx && mkdir build-kk-rtx && cd build-kk-rtx
+  cmake ../cmake -C ../cmake/presets/basic.cmake \
+    -D PKG_KOKKOS=yes -D Kokkos_ENABLE_CUDA=yes -D Kokkos_ENABLE_OPENMP=yes \
+    -D Kokkos_ARCH_ADA89=yes -D Kokkos_ARCH_ZEN3=yes \
+    -D CMAKE_CXX_COMPILER=$SRC/lib/kokkos/bin/nvcc_wrapper \
+    -D FFT_KOKKOS=CUFFT -D BUILD_MPI=yes -D BUILD_OMP=yes \
+    -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=$PREFIX
+  cmake --build . -j $SLURM_CPUS_PER_TASK
+  cmake --install .
+  # lmp -h cannot run here: a CPU node has no NVIDIA driver (libcuda.so.1). The package list is printed by the GPU test.
+"
+echo "Built: $PREFIX/bin/lmp  (test it with ejecutar-lammps-rtx-propio.sbatch, examples/melt)"
+```
+
+**3. Ejecutar tu simulación** (`ejecutar-lammps-rtx-propio.sbatch`, desde la carpeta de tu archivo de entrada). Si cambiaste `VERSION` al compilar, cambia `stable` por esa versión en la línea `LMP=`:
+
+```bash
+#!/bin/bash
+# Run your own LAMMPS-KOKKOS build (compilar-lammps-kokkos-rtx.sbatch) on the RTX 6000 Ada, inside the same image.
+# Tested 01-12-2026 (melt, 1 GPU): OK. The 'Sorry! ... help-pmix-mca-base.txt' boxes are harmless noise from the image's MPI.
+#SBATCH --job-name=lammps-rtx
+#SBATCH --partition=GPU
+#SBATCH --gres=gpu:rtx6000ada:4     # 1 to 4 GPUs; keep ntasks = number of GPUs
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=8
+#SBATCH --time=1-00:00:00
+#SBATCH --output=lammps-rtx-%j.out
+PROYECTO=mi-proyecto
+IMG=/data/proyectos/$PROYECTO/containers/nvhpc-26.5-devel-cuda13.2-ubuntu24.04-py.sqsh
+LMP=/data/proyectos/$PROYECTO/software/lammps-kokkos-rtx-stable/bin/lmp
+# MELLANOX_VISIBLE_DEVICES=void: no InfiniBand here (otherwise the image fails to start).
+# $(pwd -P) = the real folder (/data/proyectos/...); a log/ folder must be group-writable (chmod g+w log).
+export OMP_PROC_BIND=spread OMP_PLACES=threads
+MELLANOX_VISIBLE_DEVICES=void srun --mpi=pmix --container-image="$IMG" --container-workdir="$(pwd -P)" \
+  "$LMP" -k on g "$SLURM_NTASKS" -sf kk -in in.tu_archivo
+```
+
+Los recuadros `Sorry! ... help-pmix-mca-base.txt` que aparecen al principio son inofensivos.
+
+### NVIDIA RTX 6000 Ada: ruta rápida, sin compilar
+
+Usa la imagen lista de NVIDIA `nvcr.io/nvidia/lammps:stable_22Jul2025`. Es una **versión más antigua** de LAMMPS que la de las otras rutas.
 
 **1. Guardar la imagen** en la carpeta de tu proyecto (una vez; unos 2 GB). Cambia `PROYECTO` por el nombre de tu proyecto, guárdalo como `importar-imagen-lammps.sbatch` y envíalo con `sbatch importar-imagen-lammps.sbatch`:
 
@@ -250,7 +386,7 @@ srun --mpi=pmix --container-image="$IMG" --container-workdir="$(pwd -P)" bash -c
 El contenedor empieza en `--container-workdir="$(pwd -P)"` porque en Chuchunco `/home/proyectos` y `/data/proyectos` son la misma carpeta, pero dentro de un contenedor solo existen `/data/proyectos` (y tu *home*): `pwd -P` da la ruta real.
 
 - LAMMPS avisa que no está compilado para esta tarjeta exacta (usa la versión `sm86`). Funciona.
-- La imagen corre en **doble precisión** y trae un conjunto fijo de paquetes: `lmp -h` los lista. Si necesitas otros paquetes, o precisión mixta en las RTX, escribe a hpc.fisica@usach.cl.
+- La imagen corre en **doble precisión** y trae un conjunto fijo de paquetes: `lmp -h` los lista. Si necesitas otros paquetes o precisión mixta, usa [tu propia compilación](#nvidia-rtx-6000-ada-tu-propia-compilacion).
 
 ## Cómo citarlo
 

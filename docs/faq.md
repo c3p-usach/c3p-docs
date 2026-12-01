@@ -121,6 +121,13 @@
 
     Quien creó la carpeta le da permiso al grupo con `chmod g+w <carpeta>`. Para que todo lo que crees quede así, agrega `umask 002` a tu `~/.bashrc`. Ver [Carpetas donde escribe todo tu equipo](uso/almacenamiento.md#carpetas-donde-escribe-todo-tu-equipo).
 
+??? question "No encuentro el archivo de salida de mi trabajo"
+    `/tmp`, `/run` y `/home2` son locales de cada nodo. Si la salida se escribe ahí (por ejemplo, `sbatch -o /tmp/x.out`), queda en el nodo de cómputo donde corrió el trabajo y no la ves desde el nodo de entrada.
+
+    Escribe siempre las salidas (`-o`, `-e` y los archivos de tu programa) en tu *home* o en `/data/proyectos/<proyecto>`: esas carpetas se ven desde todos los nodos.
+
+    Si la carpeta es de las que se ven en todos los nodos y aun así no hay archivo, puede ser un problema de permisos: ver «Mi trabajo termina al instante y no deja archivo de salida» en esta página y [Carpetas donde escribe todo tu equipo](uso/almacenamiento.md#carpetas-donde-escribe-todo-tu-equipo).
+
 ??? question "Me sale `Disk quota exceeded`"
     La carpeta donde escribes llegó a su límite: 5 TB la del proyecto (para todo el equipo) o 1 TB tu *home*. Mira cuánto se usa:
 
@@ -135,4 +142,4 @@
     Tu cuenta se bloquea, pero tus archivos se quedan. A los 6 meses tu *home* se archiva y se borra del clúster (te avisamos por correo antes), y el archivo se guarda 18 meses más. Antes de esa fecha puedes pedir acceso para copiar tus datos. Detalles en [Cuando dejas el clúster](acceso/reglas.md#cuando-dejas-el-cluster).
 
 ??? question "¿Qué pasa con las máquinas antiguas?"
-    Las máquinas antiguas `fiscpu1`, `usachgpu1` y `usachgpu2` dejan de atender usuarios el **30-11-2026**. Antes de esa fecha, pide tu cuenta en Chuchunco ([Solicitar una cuenta](acceso/solicitar-cuenta.md)) y copia tus datos: esas máquinas no tienen respaldo. Ver [Copiar datos](uso/almacenamiento.md#copiar-datos).
+    Las máquinas antiguas `fiscpu1`, `usachgpu1` y `usachgpu2` dejaron de atender usuarios el **30-11-2026**. Si las usabas, pide tu cuenta en Chuchunco ([Solicitar una cuenta](acceso/solicitar-cuenta.md)). Esas máquinas no tienen respaldo. Si te quedaron datos en ellas, escríbenos a hpc.fisica@usach.cl.

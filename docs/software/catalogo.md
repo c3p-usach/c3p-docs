@@ -3,7 +3,8 @@
 | Software | Versión | Cómo se ofrece | Soporte | Página |
 |---|---|---|---|---|
 | PyTorch | 2.14 (NVIDIA) · 2.6.0 (AMD) | imagen compartida | Mantenido | [PyTorch](pytorch.md) |
-| LAMMPS | rama `stable` (CPU) · rama `release` (MI210) · `stable_22Jul2025` (RTX 6000 Ada) | receta para compilar (CPU, MI210) · imagen de NVIDIA (RTX 6000 Ada) | Probado | [LAMMPS](lammps.md) |
+| TensorFlow, Keras | 2.18.1 (AMD) · 2.20.0 (NVIDIA) | imagen compartida (MI210) · tu entorno de Python (RTX 6000 Ada) | Mantenido (MI210) · Probado (RTX 6000 Ada) | [TensorFlow](tensorflow.md) |
+| LAMMPS | 30 Sep 2026 (Update 1) | receta (CPU, MI210, RTX 6000 Ada) | Probado | [LAMMPS](lammps.md) |
 | gnuplot | «por confirmar» | del sistema | — | [gnuplot](gnuplot.md) |
 | GCC (C, C++, Fortran), CMake, OpenMPI, FFTW | GCC 13 · CMake «por confirmar» · OpenMPI 4.1.6 · FFTW 3.3.10 | del sistema | — | [Compilar](compilar.md) |
 | NumPy, SciPy, Matplotlib, Astropy y otros paquetes de Python | la que instales | tu entorno de Python | — | [Python](python.md) |

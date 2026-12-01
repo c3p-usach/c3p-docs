@@ -9,8 +9,8 @@ En Chuchunco puedes usar imágenes de Docker Hub, NVIDIA NGC, AMD ROCm o una tuy
 !!! tip "¿Solo necesitas NumPy, SciPy o Matplotlib?"
     No necesitas un contenedor: usa un entorno de Python propio ([Python](python.md)). Los contenedores sirven sobre todo para software pesado o con GPU.
 
-!!! tip "¿Vas a usar PyTorch con GPU?"
-    Antes de descargar una imagen de PyTorch, revisa [PyTorch](pytorch.md): hay imágenes listas y probadas para las dos GPUs del clúster.
+!!! tip "¿Vas a usar PyTorch o TensorFlow con GPU?"
+    Antes de descargar una imagen de PyTorch, revisa [PyTorch](pytorch.md): hay imágenes listas y probadas para las dos GPUs del clúster. Para TensorFlow, ver [TensorFlow y Keras](tensorflow.md): hay una imagen lista para las MI210.
 
 ## Las 3 opciones que necesitas
 
@@ -82,7 +82,7 @@ Pide la GPU con `--gres`, igual que sin contenedor:
 
     Las imágenes ROCm son grandes: la primera vez que se importan pide `--cpus-per-task=8 --mem=64G`.
 
-    Para PyTorch en las MI210, usa la [imagen compartida](pytorch.md).
+    Para PyTorch o TensorFlow en las MI210, usa la imagen compartida ([PyTorch](pytorch.md), [TensorFlow](tensorflow.md)).
 
 Dentro del contenedor ves **solo las GPUs que pediste**.
 

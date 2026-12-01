@@ -20,8 +20,9 @@ ls /data/containers/*
 |---|---|---|---|
 | `/data/containers/pytorch-cuda/pytorch-cuda-26.09.sqsh` | `rtx6000ada` (`gpun2`, `gpun3`) | PyTorch 2.14 (NVIDIA 26.09), CUDA 13.4, Ubuntu 24.04, Python 3.12 | `nvcr.io/nvidia/pytorch:26.09-py3`, sin modificar |
 | `/data/containers/pytorch-rocm/pytorch-rocm-6.4.1-2.6.0.sqsh` | `mi210` (`gpun1`) | PyTorch 2.6.0, ROCm 6.4.1, Ubuntu 24.04, Python 3.12 | `rocm/pytorch:rocm6.4.1_ubuntu24.04_py3.12_pytorch_release_2.6.0`, sin modificar |
+| `/data/containers/tensorflow-rocm/tensorflow-rocm-6.4.2-2.18.1.sqsh` | `mi210` (`gpun1`) | TensorFlow 2.18.1, Keras 3.10.0, ROCm 6.4.2, Ubuntu 24.04, Python 3.12 (ver [TensorFlow y Keras](tensorflow.md)) | `rocm/tensorflow:rocm6.4.2-py3.12-tf2.18-dev`, sin modificar |
 
-Ambas se probaron con 1 GPU: PyTorch ve exactamente la GPU pedida.
+Las dos de PyTorch se probaron con 1 GPU: PyTorch ve exactamente la GPU pedida.
 
 ### Cómo se mantienen las imágenes compartidas
 
@@ -87,6 +88,8 @@ En `gpun1`, cambia `rtx6000ada` por `mi210` y la imagen por la de ROCm.
 
 !!! note "El trabajo tarda unos minutos en empezar"
     Al inicio de cada trabajo, la imagen se descomprime en el nodo: unos **2 minutos** con la imagen NVIDIA y unos **4 minutos** con la AMD. Es normal; el trabajo no está pegado.
+
+Keras 3 también corre sobre estas imágenes: dentro del contenedor, `pip install --user keras` y `export KERAS_BACKEND=torch` (probado: por confirmar). Ver [TensorFlow y Keras](tensorflow.md).
 
 ## Prueba rápida
 
