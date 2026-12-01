@@ -27,11 +27,11 @@
 
 Tu nombre de usuario será la parte de tu correo USACH antes de la `@` (por ejemplo `nombre.apellido`). Antes de conectarte, lee las [reglas de uso](reglas.md).
 
-**También si eres de la USACH:** para conectarte por VPN, tu acceso al clúster debe estar habilitado en el cortafuegos de la universidad. Lo gestionamos nosotros cuando se aprueba tu ingreso. Ver [¿Desde dónde puedo conectarme?](conectarse.md).
+**También si eres de la USACH:** para conectarte por VPN, necesitas tu propia cuenta VPN USACH. El acceso a Chuchunco se agrega a esa cuenta VPN cuando se crea tu cuenta en Chuchunco. Lo pedimos nosotros: no tienes que hacer nada para agregarlo. Ver [¿Desde dónde puedo conectarme?](conectarse.md).
 
 ## Usuarios externos
 
-Si eres de otra institución, necesitas además una **cuenta VPN USACH** para conectarte desde fuera de la universidad. La solicitamos nosotros por ti cuando se aprueba tu ingreso.
+Si eres de otra institución, necesitas además una **cuenta VPN USACH** para conectarte desde fuera de la universidad. La solicitamos nosotros por ti cuando se aprueba tu ingreso. El acceso a Chuchunco se agrega a ella cuando se crea tu cuenta en Chuchunco.
 
 ## Cambiar tu llave o unirte a otro proyecto
 

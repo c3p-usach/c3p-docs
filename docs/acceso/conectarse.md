@@ -13,8 +13,8 @@ El nombre `chuchunco.c3p.usach.cl` todavía no funciona. Avisaremos cuando funci
 !!! info "¿Desde dónde puedo conectarme?"
     El cortafuegos de la universidad deja pasar las conexiones SSH a Chuchunco solo desde:
 
-    - **algunas redes cableadas** de la USACH, y
-    - la **VPN USACH**, cuando tu acceso ya está habilitado. La habilitación es persona por persona: la gestionamos nosotros.
+    - Las **redes cableadas de los Departamentos de Física, Matemática e Informática** de la USACH. Otras redes de la universidad se habilitan a pedido (escribe a hpc.fisica@usach.cl).
+    - La **VPN USACH**, con tu propia cuenta VPN USACH. El acceso a Chuchunco se agrega a esa cuenta VPN cuando se crea tu cuenta en Chuchunco. Lo pedimos nosotros: no tienes que hacer nada para agregarlo.
 
     No hay acceso directo desde internet. Si la conexión se queda en `Connecting…`, ver [Si la conexión «se queda pegada»](#si-la-conexion-se-queda-pegada).
 
@@ -90,7 +90,7 @@ Si todavía puedes entrar desde un computador:
 !!! danger "No copies tu llave privada"
     Nunca copies tu llave privada de un computador a otro: crea una llave nueva en cada uno.
 
-Si no puedes entrar desde ningún computador, escribe a hpc.fisica@usach.cl. Una opción «llave adicional» en el formulario está en preparación (por confirmar).
+Si no puedes entrar desde ningún computador, escribe a hpc.fisica@usach.cl desde tu correo USACH (o, si eres de otra institución, desde el correo con que te registraste) con el contenido del archivo `.pub` nuevo. Un administrador agrega esa llave a tu cuenta sin quitar las otras. Nunca envíes tu llave privada.
 
 Si crees que una llave pudo filtrarse, usa la opción **cambio de llave** del formulario [Unirse a un proyecto](unirse.md#cambiar-tu-llave-o-unirte-a-otro-proyecto): reemplaza **todas** tus llaves por la nueva.
 
@@ -108,4 +108,4 @@ Escribe a hpc.fisica@usach.cl con:
     ssh -v nombre.apellido@158.170.68.170
     ```
 
-Con eso pedimos a la unidad de informática de la universidad (SEGIC) que te habilite. Pedimos a SEGIC un proceso más simple (por ejemplo, un grupo de VPN para el clúster): por confirmar.
+Con eso pedimos a la unidad de informática de la universidad que habilite tu red o tu VPN.

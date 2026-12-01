@@ -3,7 +3,7 @@
 ## Conexión
 
 ??? question "Mi conexión SSH se queda esperando y nunca pide la frase de paso"
-    Es el cortafuegos de la universidad: solo deja entrar desde algunas redes cableadas de la USACH y por VPN cuando tu acceso está habilitado. Escribe a hpc.fisica@usach.cl con tu usuario y la red desde la que te conectas, y pedimos que te habiliten. Ver [Si la conexión «se queda pegada»](acceso/conectarse.md#si-la-conexion-se-queda-pegada).
+    Es el cortafuegos de la universidad: solo deja entrar desde las redes cableadas de los Departamentos de Física, Matemática e Informática (otras redes de la universidad, a pedido) y por VPN USACH, con tu propia cuenta VPN y el acceso a Chuchunco agregado a ella. Escribe a hpc.fisica@usach.cl con tu usuario y la red desde la que te conectas, y pedimos a la unidad de informática de la universidad que habilite tu red o tu VPN. Ver [Si la conexión «se queda pegada»](acceso/conectarse.md#si-la-conexion-se-queda-pegada).
 
 ??? question "¿Puedo entrar desde otro computador?"
     Sí. Crea una llave nueva en ese computador y agrégala a `~/.ssh/authorized_keys` desde un computador que ya funcione. No copies tu llave privada. Paso a paso en [Conectarte desde otro computador](acceso/conectarse.md#conectarte-desde-otro-computador).

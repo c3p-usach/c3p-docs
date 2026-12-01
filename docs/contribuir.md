@@ -32,7 +32,7 @@ Un grupo de investigación puede comprar una máquina que se suma al clúster.
 En este orden:
 
 1. **Idealmente, el mismo modelo que una máquina que ya tenemos.** Nodos CPU: ASUS RS700A-E12-RS4U con 2× AMD EPYC 9554. Nodos GPU: con 4× NVIDIA RTX 6000 Ada. Una máquina idéntica se suma a una partición existente y funciona exactamente igual que las demás.
-2. **Procesadores AMD EPYC de la generación actual, no Intel.** Todo Chuchunco es AMD: con familias de procesadores distintas, un programa compilado en una puede comportarse distinto en la otra, y la máquina necesitaría una partición aparte.
+2. **Procesadores AMD EPYC de la generación actual, de preferencia.** También aceptamos máquinas Intel x86-64. Preferimos AMD porque todo Chuchunco es AMD: un programa compilado para una familia de procesadores puede comportarse distinto en la otra. Un nodo Intel puede quedar en una partición aparte.
 3. **GPUs NVIDIA, de preferencia.** La mayoría del software científico y de IA está hecho para CUDA. AMD Instinct solo si el software del grupo funciona con ROCm.
 4. **Servidor de rack** (*rackmount*), con **fuentes de poder redundantes**, **administración remota** (BMC/IPMI) y **dos SSD** para el sistema operativo. Las tarjetas de red se definen con nosotros y el proveedor en cada cotización: deben conectarse a la red de 10 GbE y a la red de almacenamiento del clúster.
 5. **Si tu proyecto va a generar muchos datos**, considera incluir en la misma compra discos para el almacenamiento común (ver [arriba](#aportes-para-la-infraestructura-comun)).
