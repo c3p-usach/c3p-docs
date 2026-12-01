@@ -9,7 +9,7 @@ Si no está, prueba en este orden:
 | **1. Instalarlo tú** | paquetes de Python (NumPy, SciPy, Matplotlib, Astropy y casi cualquier paquete de `pip`) | [Python](python.md) |
 | | programas en C, C++ o Fortran, con o sin MPI | [Compilar](compilar.md) |
 | | software pesado, con GPU o con muchas dependencias, desde una imagen pública (Docker Hub, NVIDIA NGC, AMD ROCm) o tuya | [Contenedores](contenedores.md) |
-| **2. Una imagen compartida** | software ya probado en nuestras GPUs (hoy, PyTorch) | [PyTorch](pytorch.md) |
+| **2. Una imagen compartida** | software ya probado en nuestras GPUs (hoy, PyTorch, y TensorFlow en las MI210) | [PyTorch](pytorch.md), [TensorFlow](tensorflow.md) |
 | **3. EESSI** | biblioteca de software ya compilado | aún no disponible |
 | **4. Software con licencia** | MATLAB, por ejemplo | caso a caso: escríbenos (abajo) |
 

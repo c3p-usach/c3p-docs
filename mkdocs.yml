@@ -93,6 +93,7 @@ nav:
       - Software disponible: software/catalogo.md
       - LAMMPS: software/lammps.md
       - PyTorch: software/pytorch.md
+      - TensorFlow y Keras: software/tensorflow.md
       - gnuplot: software/gnuplot.md
   - Preguntas frecuentes: faq.md
   - Sobre C3P:
