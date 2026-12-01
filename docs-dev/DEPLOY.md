@@ -1,6 +1,6 @@
 # C3P user guide: how to deploy to c3p.usach.cl
 
-*2026-10-23. Covers the user guide (repo `c3p-usach/c3p-docs`, local copy `Dev/c3p-docs`). This file is outside `docs/`, so it is not published. Same scheme as the HelioUSACH site (`Web/docs/helio-usach-deploy.md`).*
+*2026-10-23. Covers the user guide (repo `c3p-usach/c3p-docs`, local copy `~/repos/c3p-docs`). This file is outside `docs/`, so it is not published. Same scheme as the HelioUSACH site (`Web/docs/helio-usach-deploy.md`).*
 
 ## How it works
 
@@ -27,7 +27,7 @@ A change merged into `main` shows up on the mirror within minutes. It reaches c3
 
 ## A. One-time setup
 
-All PC commands are for the WSL terminal on granicus, where the repo is at `~/onedrive/Dev/c3p-docs`.
+All PC commands are for the WSL terminal on granicus, where the repo is at `~/repos/c3p-docs`.
 
 **A1. Merge the branch.** Open the pull request for `feat/h2-repo-docs`, wait for the **CI** check to pass, and merge it into `main`. The mirror rebuilds by itself after the merge.
 
@@ -86,7 +86,7 @@ A `404` from curl means the branch isn't merged yet.
 **B1. On your PC** (WSL):
 
 ```bash
-cd ~/onedrive/Dev/c3p-docs
+cd ~/repos/c3p-docs
 git switch main
 git pull
 git tag v2026.10.23          # today's date; for a second release the same day use v2026.10.23.2
@@ -118,7 +118,7 @@ The first time you publish, the backup it takes is the site that is live right n
 
 ## D. Fallback without GitHub (GitHub down, or a quick test)
 
-On your PC (WSL, in `~/onedrive/Dev/c3p-docs`):
+On your PC (WSL, in `~/repos/c3p-docs`):
 
 ```bash
 pip install -r requirements.txt
