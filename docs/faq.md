@@ -103,6 +103,17 @@
 ??? question "¿Puedo instalar software?"
     Sí, sin permisos de administrador: paquetes de Python en tu propio entorno ([Python](software/python.md)), o cualquier otro software con [contenedores](software/contenedores.md). No hay `sudo` ni `module load`. Ver [Cómo conseguir software](software/index.md) y [Software disponible](software/catalogo.md).
 
+??? question "Mi contenedor dice `pyxis: couldn't chdir to …` o `python: can't open file …`"
+    Sin `--container-workdir`, el programa parte en la carpeta que trae la imagen (muchas veces `/`), no en la tuya, y una ruta relativa como `python3 mi_script.py` no se encuentra. Agrega `--container-workdir="$(pwd -P)"` a tu `srun`:
+
+    ```bash
+    srun --container-image=<imagen> \
+         --container-workdir="$(pwd -P)" \
+         python3 mi_script.py
+    ```
+
+    Funciona desde tu *home* y desde una carpeta de proyecto: todo `/data` se ve dentro del contenedor. Usa `$(pwd -P)`, no `$PWD`: la ruta `/home/proyectos/...` no existe dentro del contenedor. Ver [Contenedores](software/contenedores.md#ver-tus-archivos-dentro-del-contenedor).
+
 ??? question "¿Puedo usar Jupyter?"
     No disponible por ahora. Trabaja con scripts y `sbatch`.
 

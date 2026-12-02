@@ -20,6 +20,7 @@ Cada persona puede tener como máximo **4 GPUs** en uso al mismo tiempo; los tra
 #SBATCH --time=12:00:00
 
 srun --container-image=nvcr.io#nvidia/pytorch:24.05-py3 \
+     --container-workdir="$(pwd -P)" \
      python entrenar.py
 ```
 

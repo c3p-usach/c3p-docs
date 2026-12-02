@@ -33,6 +33,7 @@ Varios procesos MPI, todos en el mismo nodo. Un nodo `CPU` tiene 256 CPUs. La fo
 
 srun --mpi=pmix \
      --container-image=$HOME/imagenes/mi-imagen-mpi.sqsh \
+     --container-workdir="$(pwd -P)" \
      mi_programa_mpi
 ```
 
@@ -66,7 +67,9 @@ Ver [GPUs](gpu.md). Un ejemplo corto:
 #SBATCH --mem=64G
 #SBATCH --time=12:00:00
 
-srun --container-image=nvcr.io#nvidia/pytorch:24.05-py3 python entrenar.py
+srun --container-image=nvcr.io#nvidia/pytorch:24.05-py3 \
+     --container-workdir="$(pwd -P)" \
+     python entrenar.py
 ```
 
 ## Arreglo de trabajos (barrido de parámetros)
