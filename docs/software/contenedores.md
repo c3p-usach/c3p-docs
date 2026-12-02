@@ -109,7 +109,11 @@ Dentro del contenedor ves **solo las GPUs que pediste**.
 
 ## Ver tus archivos dentro del contenedor
 
-Tu *home* y la carpeta de tu proyecto (`/data/proyectos/<proyecto>`) ya se ven dentro del contenedor, en las mismas rutas: tu programa puede leer y escribir en `/data/proyectos/mi-proyecto` sin hacer nada más. Para otras carpetas, o para verlas con otro nombre, usa `--container-mounts`, y `--container-workdir` para la carpeta de trabajo:
+Todo `/data` se ve dentro del contenedor, en las mismas rutas: tu *home* (como `/home/<usuario>` y como `/data/<usuario>`) y las carpetas de proyecto (`/data/proyectos/<proyecto>`). Tu programa puede leer y escribir en `/data/proyectos/mi-proyecto` sin hacer nada más.
+
+Lo que sí debes indicar es **dónde parte** el programa. Sin `--container-workdir`, parte en la carpeta que trae la imagen (muchas veces `/`), y una ruta relativa como `python3 mi_script.py` falla. Para partir en la carpeta desde donde envías el trabajo, agrega `--container-workdir="$(pwd -P)"` (ver el consejo más abajo).
+
+Para ver una carpeta con otro nombre, usa `--container-mounts`:
 
 ```bash
 srun -p CPU --time=01:00:00 \
@@ -124,7 +128,7 @@ Aquí `/data/proyectos/mi-proyecto/datos` del clúster aparece como `/datos` den
 Si no quieres que tu *home* se vea dentro del contenedor, agrega `--no-container-mount-home`.
 
 !!! tip "Empezar en la carpeta desde donde envías el trabajo"
-    Usa `--container-workdir="$(pwd -P)"`, no `$PWD`. En Chuchunco `/home/proyectos` y `/data/proyectos` son la misma carpeta, pero dentro de un contenedor solo existen `/data/proyectos` (y tu *home*): `pwd -P` da la ruta real.
+    Usa `--container-workdir="$(pwd -P)"`, no `$PWD`. Funciona desde tu *home* y desde una carpeta de proyecto. En Chuchunco `/home/proyectos` y `/data/proyectos` son la misma carpeta, pero dentro de un contenedor solo existe `/data/proyectos`: `pwd -P` da la ruta real.
 
 ## Un trabajo por lotes con contenedor
 
@@ -153,6 +157,7 @@ Simple, pero repite la instalación cada vez:
 
 ```bash
 srun --mem=32G --container-image=nvcr.io#nvidia/pytorch:24.05-py3 \
+     --container-workdir="$(pwd -P)" \
      bash -c "pip install --user astropy && python entrenar.py"
 ```
 
@@ -175,6 +180,7 @@ srun -p CPU --time=01:00:00 --mem=32G \
 # 2. Úsala todas las veces que quieras
 srun -p GPU --gres=gpu:rtx6000ada:1 --time=12:00:00 \
      --container-image=$HOME/imagenes/pytorch-mio.sqsh \
+     --container-workdir="$(pwd -P)" \
      python entrenar.py
 ```
 
@@ -221,7 +227,8 @@ srun -p CPU --time=01:00:00 --mem=32G \
 | `No space left on device` mientras dice «Creating squashfs filesystem» | la imagen es demasiado grande para convertirla dentro del trabajo | usa `enroot import` (ver [Imágenes grandes](#tu-primer-contenedor-cpu)) o una [imagen compartida](catalogo.md) |
 | `nvidia-smi: command not found` o no ve GPUs | no pediste GPU, o la imagen no es para esa GPU | agrega `--gres=gpu:<tipo>:1` y usa imágenes CUDA en `rtx6000ada`; en `mi210` usa imágenes ROCm y revisa con `rocminfo` |
 | `nvidia-container-cli: not found` | imagen NVIDIA (CUDA) en un nodo sin GPU NVIDIA (`CPU`, `MEM`, `gpun1`) | ejecuta con `NVIDIA_VISIBLE_DEVICES=void srun --container-image=...` (ver [arriba](#tu-primer-contenedor-con-gpu)) |
-| `No such file or directory` para tus datos | la carpeta no está montada, o la ruta empieza con `/home/proyectos` | usa `--container-mounts`, o una ruta dentro de tu *home* o de `/data/proyectos`; para la carpeta actual, `--container-workdir="$(pwd -P)"` |
+| `No such file or directory` para tus datos | la carpeta no está montada, o la ruta empieza con `/home/proyectos` | usa una ruta dentro de `/data` (tu *home* o `/data/proyectos`), o `--container-mounts` para otras carpetas; para la carpeta actual, `--container-workdir="$(pwd -P)"` |
+| `pyxis: couldn't chdir to ...` o `python: can't open file ...` | el programa partió en la carpeta de la imagen (por ejemplo `/`), no en la tuya | agrega `--container-workdir="$(pwd -P)"` |
 | la primera ejecución tarda mucho | se está descargando la imagen | normal; guarda un `.sqsh` para las siguientes |
 
 ## ¿Y si mi software no tiene imagen?

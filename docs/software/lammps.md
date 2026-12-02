@@ -375,7 +375,7 @@ ls -lh "$DEST/lammps-stable_22Jul2025.sqsh"
 #SBATCH --output=lammps-rtx-%j.out
 PROYECTO=mi-proyecto
 IMG=/data/proyectos/$PROYECTO/containers/lammps-stable_22Jul2025.sqsh
-# $(pwd -P) = the real folder (/data/proyectos/...): inside the container /home/proyectos/... does not exist.
+# $(pwd -P) = the real folder (/data/proyectos/...): inside the container all of /data is visible, but /home/proyectos/... does not exist.
 # Output goes next to this script; a folder like log/ must be writable by your project group (chmod g+w log).
 # The image has one LAMMPS per GPU generation; sm86 is the one that runs on the RTX 6000 Ada (sm89).
 srun --mpi=pmix --container-image="$IMG" --container-workdir="$(pwd -P)" bash -c '
@@ -383,7 +383,7 @@ srun --mpi=pmix --container-image="$IMG" --container-workdir="$(pwd -P)" bash -c
   $d/bin/lmp -k on g $SLURM_NTASKS -sf kk -in in.tu_archivo'
 ```
 
-El contenedor empieza en `--container-workdir="$(pwd -P)"` porque en Chuchunco `/home/proyectos` y `/data/proyectos` son la misma carpeta, pero dentro de un contenedor solo existen `/data/proyectos` (y tu *home*): `pwd -P` da la ruta real.
+El contenedor empieza en `--container-workdir="$(pwd -P)"` porque en Chuchunco `/home/proyectos` y `/data/proyectos` son la misma carpeta, pero dentro de un contenedor solo existe `/data/proyectos`: `pwd -P` da la ruta real.
 
 - LAMMPS avisa que no está compilado para esta tarjeta exacta (usa la versión `sm86`). Funciona.
 - La imagen corre en **doble precisión** y trae un conjunto fijo de paquetes: `lmp -h` los lista. Si necesitas otros paquetes o precisión mixta, usa [tu propia compilación](#nvidia-rtx-6000-ada-tu-propia-compilacion).

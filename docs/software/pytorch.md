@@ -81,6 +81,7 @@ Sin script de `sbatch`, con `srun` directamente:
 ```bash
 srun -p GPU --gres=gpu:rtx6000ada:1 --cpus-per-task=4 --mem=32G \
      --container-image=/data/containers/pytorch-cuda/pytorch-cuda-26.09.sqsh \
+     --container-workdir="$(pwd -P)" \
      python mi_script.py
 ```
 

@@ -51,6 +51,7 @@ Depende de la GPU (ver [Software disponible](catalogo.md)):
     ```bash
     srun -p GPU --gres=gpu:mi210:1 -c 8 --mem=32G -t 2:00:00 \
       --container-image=/data/containers/tensorflow-rocm/tensorflow-rocm-6.4.2-2.18.1.sqsh \
+      --container-workdir="$(pwd -P)" \
       python3 mi_script.py
     ```
 
@@ -71,7 +72,7 @@ Depende de la GPU (ver [Software disponible](catalogo.md)):
          python3 mi_script.py
     ```
 
-    Tu *home* y `/data/proyectos` se ven dentro del contenedor. La imagen (23 GB) se descomprime en el nodo al partir cada trabajo: cuenta con 2 a 4 minutos.
+    Todo `/data` se ve dentro del contenedor (tu *home* y `/data/proyectos`), y `--container-workdir="$(pwd -P)"` hace que el programa parta en la carpeta desde donde lo envías. La imagen (23 GB) se descomprime en el nodo al partir cada trabajo: cuenta con 2 a 4 minutos.
 
 !!! warning "No uses la imagen de Docker de Google"
     No uses `tensorflow/tensorflow:<versión>-gpu` en Chuchunco: TensorFlow no encuentra la GPU dentro de ella (su cuDNN es más antigua que la que TensorFlow necesita).
