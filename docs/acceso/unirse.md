@@ -37,4 +37,4 @@ Si eres de otra institución, necesitas además una **cuenta VPN USACH** para co
 
 Usa este mismo formulario para **cambiar tu llave SSH** o para **unirte a otro proyecto**. Tu cuenta sigue siendo la misma. El cambio de llave **reemplaza todas tus llaves** por la nueva: úsalo, por ejemplo, si crees que una llave pudo filtrarse.
 
-Si solo quieres entrar también desde otro computador, no necesitas el formulario: ver [Conectarte desde otro computador](conectarse.md#conectarte-desde-otro-computador).
+Si solo quieres entrar también desde otro computador, no cambies tu llave: agrega una. Si ya entras desde algún computador, puedes agregarla tú mismo; si no, usa la opción **«Agregar una llave (otro computador)»** de este formulario, que **agrega** la llave nueva sin quitar las otras (como máximo 4 llaves por cuenta). Ver [Conectarte desde otro computador](conectarse.md#conectarte-desde-otro-computador).

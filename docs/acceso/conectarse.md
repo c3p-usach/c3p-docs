@@ -90,7 +90,14 @@ Si todavía puedes entrar desde un computador:
 !!! danger "No copies tu llave privada"
     Nunca copies tu llave privada de un computador a otro: crea una llave nueva en cada uno.
 
-Si no puedes entrar desde ningún computador, escribe a hpc.fisica@usach.cl desde tu correo USACH (o, si eres de otra institución, desde el correo con que te registraste) con el contenido del archivo `.pub` nuevo. Un administrador agrega esa llave a tu cuenta sin quitar las otras. Nunca envíes tu llave privada.
+Si no puedes entrar desde ningún computador, usa el formulario {{ formulario-enlace: unirse }} y elige la opción **«Agregar una llave (otro computador)»**:
+
+1. En el computador nuevo, crea una llave como en [Genera tu llave SSH](#1-genera-tu-llave-ssh).
+2. En el formulario, completa **«Usuario actual en el clúster»** y pega el contenido del archivo `.pub` nuevo. Si quieres, pon un **«Nombre del computador»** (letras, números, `-` y `_`, hasta 40 caracteres) para reconocer la llave después.
+3. Confirma tu correo y espera la aprobación del académico/a responsable (*PI*) del proyecto, igual que en un cambio de llave.
+4. Cuando esté lista, te llega un correo con las huellas (*fingerprints*) de todas tus llaves.
+
+Esta opción **agrega** la llave nueva: las que ya tienes siguen funcionando. Cada cuenta puede tener **como máximo 4 llaves**. Pega solo la llave pública: nunca envíes tu llave privada.
 
 Si crees que una llave pudo filtrarse, usa la opción **cambio de llave** del formulario [Unirse a un proyecto](unirse.md#cambiar-tu-llave-o-unirte-a-otro-proyecto): reemplaza **todas** tus llaves por la nueva.
 
