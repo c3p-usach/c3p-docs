@@ -11,7 +11,7 @@ Si no está, prueba en este orden:
 | | software pesado, con GPU o con muchas dependencias, desde una imagen pública (Docker Hub, NVIDIA NGC, AMD ROCm) o tuya | [Contenedores](contenedores.md) |
 | **2. Una imagen compartida** | software ya probado en nuestras GPUs (hoy, PyTorch, y TensorFlow en las MI210) | [PyTorch](pytorch.md), [TensorFlow](tensorflow.md) |
 | **3. EESSI** | biblioteca de software ya compilado | aún no disponible |
-| **4. Software con licencia** | MATLAB, por ejemplo | caso a caso: escríbenos (abajo) |
+| **4. Software con licencia** | [MATLAB](matlab.md), por ejemplo | [MATLAB](matlab.md); otros, caso a caso: escríbenos (abajo) |
 
 ## Sin `sudo` y sin `module load`
 
@@ -21,4 +21,4 @@ Si no está, prueba en este orden:
 
 ## ¿Necesitas otro software?
 
-Si no encuentras forma de instalarlo, escríbenos a hpc.fisica@usach.cl con el nombre y la versión. Para software con licencia (MATLAB, por ejemplo) primero revisamos las condiciones de la licencia.
+Si no encuentras forma de instalarlo, escríbenos a hpc.fisica@usach.cl con el nombre y la versión. Para software con licencia ([MATLAB](matlab.md), por ejemplo) primero revisamos las condiciones de la licencia.

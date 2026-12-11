@@ -95,6 +95,7 @@ nav:
       - PyTorch: software/pytorch.md
       - TensorFlow y Keras: software/tensorflow.md
       - gnuplot: software/gnuplot.md
+      - MATLAB: software/matlab.md
   - Preguntas frecuentes: faq.md
   - Sobre C3P:
       - Agradecimientos y productos: agradecimientos.md
