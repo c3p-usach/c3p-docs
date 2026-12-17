@@ -81,6 +81,25 @@
 
     Si tu programa de verdad necesita varios nodos, el o la responsable de tu proyecto puede pedirlo a hpc.fisica@usach.cl. Se aprueba por proyecto, y entonces se usa `--qos=multinodo`. Ver [Un nodo por trabajo](uso/slurm.md#un-nodo-por-trabajo).
 
+??? question "Me sale `There are not enough slots available` con `mpirun`"
+    `mpirun` intenta lanzar más procesos de los que tiene disponibles. Pasa por una de dos razones:
+
+    - **Lo corriste fuera de un trabajo de Slurm**, en el nodo de entrada. Ahí `mpirun` solo ve los 24 núcleos del nodo de entrada, y además está prohibido calcular en él.
+    - **El trabajo pidió `--cpus-per-task` en vez de `--ntasks`.** `mpirun` lanza un proceso por cada tarea (`--ntasks`), no por cada CPU: con `--ntasks=1 --cpus-per-task=64` tiene lugar para un solo proceso.
+
+    Un trabajo MPI mínimo:
+
+    ```bash
+    #!/bin/bash
+    #SBATCH --partition=CPU
+    #SBATCH --ntasks=64
+    #SBATCH --time=02:00:00
+
+    mpirun -np $SLURM_NTASKS ./a.out
+    ```
+
+    En vez de `mpirun` puedes usar `srun --mpi=pmix ./a.out`. Con `srun`, `--mpi=pmix` es obligatorio: sin esa opción, MPI falla al empezar. Ver [Ejecutar programas con MPI](software/compilar.md#ejecutar-programas-con-mpi).
+
 ??? question "¿Me llegan correos cuando mi trabajo termina?"
     No, por ahora no. `--mail-type` y `--mail-user` no hacen nada. Revisa tus trabajos con `squeue -u $USER` y, cuando terminen, con `sacct`.
 

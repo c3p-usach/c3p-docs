@@ -4,6 +4,15 @@ Slurm es el gestor de colas: tú describes qué recursos necesita tu trabajo y S
 
 ¿Nunca usaste Slurm? Empieza por [Tu primer trabajo en 15 minutos](primeros-pasos.md).
 
+!!! danger "Prohibido calcular en el nodo de entrada"
+    El nodo de entrada (`chuchunco`, `158.170.68.170`) es solo para entrar, editar archivos, mover datos, compilar cosas pequeñas y enviar trabajos. **Todo cálculo va por Slurm** (`sbatch`, `srun` o `salloc`), también:
+
+    - `mpirun`, con cualquier número de procesos;
+    - scripts de Python o MATLAB que corren más de unos segundos;
+    - compilaciones en paralelo con `make -j`: hazlas en una [sesión interactiva](#sesion-interactiva).
+
+    Los administradores detienen **sin aviso** los cálculos que encuentran en el nodo de entrada.
+
 ## Particiones
 
 Una partición es un grupo de nodos. Elige la tuya con `-p` (o `--partition`).

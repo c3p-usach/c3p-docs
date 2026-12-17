@@ -9,7 +9,7 @@ Esta página te lleva paso a paso desde conectarte hasta ver los resultados de t
 
 Chuchunco tiene un **nodo de entrada** (`chuchunco`) y varios **nodos de cómputo**. Tú entras al nodo de entrada. Ahí escribes un pequeño archivo, el *script*, que dice qué quieres ejecutar y qué recursos necesitas. Se lo entregas a **Slurm**, el gestor de colas. Slurm lo ejecuta en un nodo de cómputo cuando hay espacio y guarda lo que el programa imprime en un archivo.
 
-No ejecutes cálculos directamente en el nodo de entrada: todo cálculo va por Slurm.
+**No calcules en el nodo de entrada:** todo cálculo va por Slurm, y los administradores detienen sin aviso los cálculos que encuentran ahí. Ver [Slurm: colas y límites](slurm.md).
 
 ## 1. Conéctate
 

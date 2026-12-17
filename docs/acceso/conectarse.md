@@ -45,7 +45,7 @@ ssh nombre.apellido@158.170.68.170
 
 La primera vez, SSH te pregunta si confías en el servidor (`Are you sure you want to continue connecting?`). Responde `yes`.
 
-Cuando entres, verás algo como `nombre.apellido@chuchunco:~$`. Ya estás en el nodo de entrada. Sigue con [Tu primer trabajo en 15 minutos](../uso/primeros-pasos.md).
+Cuando entres, verás algo como `nombre.apellido@chuchunco:~$`. Ya estás en el nodo de entrada. Ahí puedes editar archivos, mover datos, compilar cosas pequeñas y enviar trabajos, pero **no calcular**: todo cálculo va por Slurm (ver [Slurm: colas y límites](../uso/slurm.md)). Sigue con [Tu primer trabajo en 15 minutos](../uso/primeros-pasos.md).
 
 ## 3. (Opcional) Crea un atajo
 
